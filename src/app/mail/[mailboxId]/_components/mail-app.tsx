@@ -29,6 +29,7 @@ import { Sidebar } from "./sidebar";
 import { ThreadList } from "./thread-list";
 import { ThreadView } from "./thread-view";
 import { forgetMailboxesExcept, save as saveToDevice } from "@/lib/mail-cache";
+import { rememberLastMailbox } from "@/lib/last-mailbox";
 
 const POLL_MS = 60_000;
 
@@ -107,6 +108,11 @@ export function MailApp(props: MailAppProps) {
   useEffect(() => {
     void forgetMailboxesExcept(reachable.split(","));
   }, [reachable]);
+
+  // The start page opens this mailbox directly next time (see StartSplash).
+  useEffect(() => {
+    rememberLastMailbox(mailbox.id);
+  }, [mailbox.id]);
 
   // ── URL state ────────────────────────────────────────────────────────────
   const inbox = folders.find((f) => f.role === "INBOX") ?? folders[0] ?? null;
